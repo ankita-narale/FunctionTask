@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Palindrome Checker</title>
+</head>
+<body>
+
+    <h2>Task 8: Palindrome Checker</h2>
+
+    <script>
+
+        function checkPalindrome(str) {
+
+            let reverse = str.split("").reverse().join("");
+
+            if (str.toLowerCase() === reverse.toLowerCase()) {
+                return "Palindrome";
+            }
+            else {
+                return "Not Palindrome";
+            }
+        }
+
+        let str = "madam";
+
+        console.log(checkPalindrome(str));
+
+    </script>
+
+</body>
+</html>

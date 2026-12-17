@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fibonacci Series Generator</title>
+</head>
+<body>
+
+    <h2>Task 14: Fibonacci Series Generator</h2>
+
+    <script>
+
+        const fibonacci = (terms) => {
+
+            if (!Number.isInteger(terms) || terms < 0) {
+                return "Invalid Number of Terms";
+            }
+
+            let series = [];
+            let a = 0;
+            let b = 1;
+
+            for (let i = 0; i < terms; i++) {
+
+                series.push(a);
+
+                let next = a + b;
+
+                a = b;
+                b = next;
+            }
+
+            return series;
+        };
+
+        let terms = 10;
+
+        console.log("Fibonacci Series: " + fibonacci(terms));
+
+    </script>
+
+</body>
+</html>

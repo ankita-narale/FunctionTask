@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management and Salary Analysis</title>
+</head>
+<body>
+
+    <h2>Task 48: Employee Management and Salary Analysis</h2>
+
+    <script>
+
+        let employees = [
+            { id: 101, name: "Amit", department: "IT", basicSalary: 25000, experience: 3 },
+            { id: 102, name: "Sneha", department: "HR", basicSalary: 35000, experience: 4 },
+            { id: 103, name: "Rahul", department: "IT", basicSalary: 45000, experience: 5 },
+            { id: 104, name: "Priya", department: "Sales", basicSalary: 30000, experience: 0.5 },
+            { id: 105, name: "Karan", department: "IT", basicSalary: 50000, experience: 6 }
+        ];
+
+
+        // 1. Display Employees using forEach()
+
+        console.log("----- Employee Details -----");
+
+        employees.forEach(function(emp) {
+
+            console.log(emp.id, emp.name, emp.department,
+                emp.basicSalary, emp.experience);
+
+        });
+
+
+        // 2. Calculate Salary after 15% Increment using map()
+
+        let updatedEmployees = employees.map(function(emp) {
+
+            let increment = emp.basicSalary * 15 / 100;
+
+            let updatedSalary = emp.basicSalary + increment;
+
+            return {
+                id: emp.id,
+                name: emp.name,
+                department: emp.department,
+                updatedSalary: updatedSalary,
+                experience: emp.experience
+            };
+
+        });
+
+        console.log("----- Updated Salaries -----");
+        console.log(updatedEmployees);
+
+
+        // 3. Filter IT Employees
+
+        let itEmployees = employees.filter(function(emp) {
+
+            return emp.department === "IT";
+
+        });
+
+        console.log("----- IT Employees -----");
+        console.log(itEmployees);
+
+
+        // 4. Find Highest-Paid Employee using reduce()
+
+        let highestPaid = updatedEmployees.length > 0
+            ? updatedEmployees.reduce(function(highest, emp) {
+
+                return emp.updatedSalary > highest.updatedSalary
+                    ? emp
+                    : highest;
+
+            })
+            : null;
+
+        console.log("----- Highest Paid Employee -----");
+        console.log(highestPaid || "No Employees Found");
+
+
+        // 5. Calculate Total Salary Expense after Increment
+
+        let totalExpense = updatedEmployees.reduce(function(total, emp) {
+
+            return total + emp.updatedSalary;
+
+        }, 0);
+
+        console.log("Total Salary Expense: ₹" + totalExpense);
+
+
+        // 6. Check Employees with Less Than 1 Year Experience
+
+        let newEmployees = employees.some(function(emp) {
+
+            return emp.experience < 1;
+
+        });
+
+        console.log("Any Employee with Less Than 1 Year Experience? "
+            + newEmployees);
+
+    </script>
+
+</body>
+</html>

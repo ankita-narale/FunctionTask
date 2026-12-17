@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Digit Analyzer</title>
+</head>
+<body>
+
+    <h2>Task 20: Number Digit Analyzer</h2>
+
+    <script>
+
+        function analyzeNumber(num) {
+
+            if (!Number.isSafeInteger(num)) {
+                return "Invalid Number";
+            }
+
+            let digits = Math.abs(num).toString();
+
+            let evenSum = 0;
+            let oddSum = 0;
+            let count = 0;
+
+            for (let i = 0; i < digits.length; i++) {
+
+                let digit = Number(digits[i]);
+
+                if (digit % 2 === 0) {
+                    evenSum += digit;
+                }
+                else {
+                    oddSum += digit;
+                }
+
+                count++;
+            }
+
+            return {
+                EvenDigitSum: evenSum,
+                OddDigitSum: oddSum,
+                TotalDigitCount: count
+            };
+        }
+
+        let num = 123456;
+
+        console.log(analyzeNumber(num));
+
+    </script>
+
+</body>
+</html>

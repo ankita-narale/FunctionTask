@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Frequency Counter</title>
+</head>
+<body>
+
+    <h2>Task 38: Word Frequency Counter</h2>
+
+    <script>
+
+        let sentence = "java javascript java html javascript java";
+
+        let words = sentence.toLowerCase().trim().split(/\s+/);
+
+        let frequency = words.reduce(function(result, word) {
+
+            result[word] = (result[word] || 0) + 1;
+
+            return result;
+
+        }, {});
+
+        console.log("Word Frequency:");
+
+        console.log(frequency);
+
+    </script>
+
+</body>
+</html>

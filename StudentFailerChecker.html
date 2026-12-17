@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Failure Checker</title>
+</head>
+<body>
+
+    <h2>Task 42: Student Failure Checker</h2>
+
+    <script>
+
+        let students = [
+            { id: 1, name: "Amit", marks: 75 },
+            { id: 2, name: "Sneha", marks: 90 },
+            { id: 3, name: "Rahul", marks: 28 },
+            { id: 4, name: "Priya", marks: 65 }
+        ];
+
+        let result = students.some(function(student) {
+
+            return student.marks < 35;
+
+        });
+
+        console.log("Is any student failed? " + result);
+
+    </script>
+
+</body>
+</html>

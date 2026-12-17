@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unique Character Counter</title>
+</head>
+<body>
+
+    <h2>Task 15: Unique Character Counter</h2>
+
+    <script>
+
+        function countUniqueCharacters(str) {
+
+            if (typeof str !== "string" || str.length === 0) {
+                return "Invalid or Empty String";
+            }
+
+            let unique = "";
+
+            for (let i = 0; i < str.length; i++) {
+
+                if (!unique.includes(str[i])) {
+                    unique = unique + str[i];
+                }
+            }
+
+            return unique.length;
+        }
+
+        let str = "javascript";
+
+        console.log("Unique Characters: " + countUniqueCharacters(str));
+
+    </script>
+
+</body>
+</html>

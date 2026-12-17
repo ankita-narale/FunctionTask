@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Availability Checker</title>
+</head>
+<body>
+
+    <h2>Task 41: Stock Availability Checker</h2>
+
+    <script>
+
+        let products = [
+            { productName: "Laptop", price: 50000, stock: 10 },
+            { productName: "Mobile", price: 20000, stock: 0 },
+            { productName: "Keyboard", price: 1000, stock: 15 },
+            { productName: "Mouse", price: 500, stock: 0 }
+        ];
+
+        let result = products.some(function(product) {
+
+            return product.stock === 0;
+
+        });
+
+        console.log("Is any product out of stock? " + result);
+
+    </script>
+
+</body>
+</html>

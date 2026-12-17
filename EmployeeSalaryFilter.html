@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Salary Filter</title>
+</head>
+<body>
+
+    <h2>Task 32: Employee Salary Filter</h2>
+
+    <script>
+
+        let employees = [
+            { id: 101, name: "Amit", salary: 25000, department: "IT" },
+            { id: 102, name: "Sneha", salary: 35000, department: "HR" },
+            { id: 103, name: "Rahul", salary: 45000, department: "IT" },
+            { id: 104, name: "Priya", salary: 30000, department: "Sales" },
+            { id: 105, name: "Karan", salary: 50000, department: "IT" }
+        ];
+
+        let n = 30000;
+
+        let result = employees.filter(function(emp) {
+
+            return emp.salary > n;
+
+        });
+
+        console.log("Employees with salary greater than ₹" + n);
+
+        console.log(result);
+
+    </script>
+
+</body>
+</html>

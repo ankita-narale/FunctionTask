@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Withdrawal System</title>
+</head>
+<body>
+
+    <h2>Task 10: Bank Withdrawal System</h2>
+
+    <script>
+
+        function withdrawMoney(balance, amount) {
+
+            if (isNaN(balance) || isNaN(amount) ||
+                balance < 0 || amount <= 0) {
+                return "Invalid Balance or Withdrawal Amount";
+            }
+
+            if (amount > balance) {
+                return "Insufficient Balance";
+            }
+
+            let remainingBalance = balance - amount;
+
+            return remainingBalance;
+        }
+
+        let balance = 10000;
+        let amount = 3000;
+
+        console.log("Remaining Balance: ₹" + withdrawMoney(balance, amount));
+
+    </script>
+
+</body>
+</html>

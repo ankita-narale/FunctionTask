@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prime Number Checker</title>
+</head>
+<body>
+
+    <h2>Task 11: Prime Number Checker</h2>
+
+    <script>
+
+        const checkPrime = (num) => {
+
+            if (!Number.isInteger(num) || num < 2) {
+                return "Not a Prime Number";
+            }
+
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+
+                if (num % i === 0) {
+                    return "Not a Prime Number";
+                }
+            }
+
+            return "Prime Number";
+        };
+
+        let num = 17;
+
+        console.log(checkPrime(num));
+
+    </script>
+
+</body>
+</html>

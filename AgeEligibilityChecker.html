@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Eligibility Checker</title>
+</head>
+<body>
+
+    <h2>Task 6: Age Eligibility Checker</h2>
+
+    <script>
+
+        function checkEligibility(age) {
+
+            if (isNaN(age) || age < 0) {
+                return "Invalid Age";
+            }
+
+            let result = "";
+
+            if (age >= 18) {
+                result += "Eligible for Voting\n";
+                result += "Eligible for Driving\n";
+            }
+            else {
+                result += "Not Eligible for Voting\n";
+                result += "Not Eligible for Driving\n";
+            }
+
+            if (age >= 60) {
+                result += "Eligible for Retirement Benefits";
+            }
+            else {
+                result += "Not Eligible for Retirement Benefits";
+            }
+
+            return result;
+        }
+
+        let age = 65;
+
+        console.log(checkEligibility(age));
+
+    </script>
+
+</body>
+</html>

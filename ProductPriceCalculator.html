@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Price Calculator</title>
+</head>
+<body>
+
+    <h2>Task 29: Product Price Calculator</h2>
+
+    <script>
+
+        let products = [
+            { id: 1, productName: "Laptop", price: 50000 },
+            { id: 2, productName: "Mobile", price: 20000 },
+            { id: 3, productName: "Keyboard", price: 1000 },
+            { id: 4, productName: "Mouse", price: 500 }
+        ];
+
+        let updatedPrices = products.map(function(product) {
+
+            let gst = product.price * 18 / 100;
+
+            let finalPrice = product.price + gst;
+
+            return {
+                productName: product.productName,
+                originalPrice: product.price,
+                gst: gst,
+                finalPrice: finalPrice
+            };
+
+        });
+
+        console.log("Updated Product Prices:");
+
+        console.log(updatedPrices);
+
+    </script>
+
+</body>
+</html>

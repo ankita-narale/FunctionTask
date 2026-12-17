@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anagram Checker</title>
+</head>
+<body>
+
+    <h2>Task 18: Anagram Checker</h2>
+
+    <script>
+
+        function checkAnagram(str1, str2) {
+
+            if (typeof str1 !== "string" || typeof str2 !== "string") {
+                return "Invalid Input";
+            }
+
+            let s1 = str1.toLowerCase().replace(/\s/g, "");
+            let s2 = str2.toLowerCase().replace(/\s/g, "");
+
+            if (s1.length !== s2.length) {
+                return "Not Anagram";
+            }
+
+            let count = {};
+
+            for (let ch of s1) {
+                count[ch] = (count[ch] || 0) + 1;
+            }
+
+            for (let ch of s2) {
+
+                if (!count[ch]) {
+                    return "Not Anagram";
+                }
+
+                count[ch]--;
+            }
+
+            return "Anagram";
+        }
+
+        let str1 = "listen";
+        let str2 = "silent";
+
+        console.log(checkAnagram(str1, str2));
+
+    </script>
+
+</body>
+</html>

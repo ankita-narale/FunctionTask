@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Private Counter</title>
+</head>
+<body>
+
+    <h2>Task 22: Private Counter</h2>
+
+    <script>
+
+        const counter = (function() {
+
+            let count = 0;
+
+            return {
+
+                increment: function() {
+                    count++;
+                    return count;
+                },
+
+                decrement: function() {
+                    count--;
+                    return count;
+                },
+
+                display: function() {
+                    return count;
+                }
+
+            };
+
+        })();
+
+        console.log("Initial Count: " + counter.display());
+
+        console.log("After Increment: " + counter.increment());
+
+        console.log("After Increment: " + counter.increment());
+
+        console.log("After Decrement: " + counter.decrement());
+
+        console.log("Final Count: " + counter.display());
+
+    </script>
+
+</body>
+</html>

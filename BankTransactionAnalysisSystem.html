@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Transaction Analysis System</title>
+</head>
+<body>
+
+    <h2>Task 49: Bank Transaction Analysis System</h2>
+
+    <script>
+
+        let transactions = [
+            { id: 101, name: "Amit", type: "Deposit", amount: 10000 },
+            { id: 102, name: "Sneha", type: "Withdraw", amount: 3000 },
+            { id: 103, name: "Rahul", type: "Deposit", amount: 15000 },
+            { id: 104, name: "Priya", type: "Withdraw", amount: 5000 },
+            { id: 105, name: "Karan", type: "Deposit", amount: 8000 }
+        ];
+
+
+        // 1. Display Transactions using forEach()
+
+        console.log("----- All Transactions -----");
+
+        transactions.forEach(function(transaction) {
+
+            console.log(
+                transaction.id,
+                transaction.name,
+                transaction.type,
+                transaction.amount
+            );
+
+        });
+
+
+        // 2. Filter Deposit Transactions
+
+        let deposits = transactions.filter(function(transaction) {
+
+            return transaction.type === "Deposit";
+
+        });
+
+        console.log("----- Deposit Transactions -----");
+        console.log(deposits);
+
+
+        // 3. Filter Withdraw Transactions
+
+        let withdrawals = transactions.filter(function(transaction) {
+
+            return transaction.type === "Withdraw";
+
+        });
+
+        console.log("----- Withdrawal Transactions -----");
+        console.log(withdrawals);
+
+
+        // 4. Calculate Total Deposits using reduce()
+
+        let totalDeposits = deposits.reduce(function(total, transaction) {
+
+            return total + transaction.amount;
+
+        }, 0);
+
+        console.log("Total Deposits: ₹" + totalDeposits);
+
+
+        // 5. Calculate Total Withdrawals using reduce()
+
+        let totalWithdrawals = withdrawals.reduce(function(total, transaction) {
+
+            return total + transaction.amount;
+
+        }, 0);
+
+        console.log("Total Withdrawals: ₹" + totalWithdrawals);
+
+
+        // 6. Find Transaction by ID
+
+        let searchId = 103;
+
+        let result = transactions.find(function(transaction) {
+
+            return transaction.id === searchId;
+
+        });
+
+        console.log("----- Transaction Search -----");
+        console.log(result || "Transaction Not Found");
+
+
+        // 7. Validate All Transaction Amounts using every()
+
+        let validAmounts = transactions.every(function(transaction) {
+
+            return transaction.amount > 0;
+
+        });
+
+        console.log("All Transaction Amounts Valid? " + validAmounts);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Analysis System</title>
+</head>
+<body>
+
+    <h2>Task 47: Student Performance Analysis System</h2>
+
+    <script>
+
+        let students = [
+            { id: 1, name: "Amit", python: 85, javascript: 80, mysql: 90 },
+            { id: 2, name: "Sneha", python: 95, javascript: 90, mysql: 92 },
+            { id: 3, name: "Rahul", python: 60, javascript: 70, mysql: 65 },
+            { id: 4, name: "Priya", python: 80, javascript: 85, mysql: 88 },
+            { id: 5, name: "Karan", python: 30, javascript: 40, mysql: 35 }
+        ];
+
+        // 1. Calculate Total and Percentage using map()
+
+        let results = students.map(function(student) {
+
+            let total = student.python + student.javascript + student.mysql;
+
+            let percentage = total / 3;
+
+            return {
+                id: student.id,
+                name: student.name,
+                total: total,
+                percentage: percentage.toFixed(2)
+            };
+
+        });
+
+        console.log("----- Student Results -----");
+        console.log(results);
+
+
+        // 2. Filter Students Above 75%
+
+        let above75 = results.filter(function(student) {
+
+            return Number(student.percentage) > 75;
+
+        });
+
+        console.log("----- Students Above 75% -----");
+        console.log(above75);
+
+
+        // 3. Find Student by ID
+
+        let searchId = 2;
+
+        let student = students.find(function(student) {
+
+            return student.id === searchId;
+
+        });
+
+        console.log("----- Student Search -----");
+        console.log(student || "Student Not Found");
+
+
+        // 4. Calculate Class Average using reduce()
+
+        let totalPercentage = results.reduce(function(total, student) {
+
+            return total + Number(student.percentage);
+
+        }, 0);
+
+        let average = results.length > 0
+            ? totalPercentage / results.length
+            : 0;
+
+        console.log("Class Average: " + average.toFixed(2) + "%");
+
+
+        // 5. Check Whether All Students Passed using every()
+
+        let allPassed = students.every(function(student) {
+
+            return student.python >= 35 &&
+                   student.javascript >= 35 &&
+                   student.mysql >= 35;
+
+        });
+
+        console.log("All Students Passed? " + allPassed);
+
+    </script>
+
+</body>
+</html>

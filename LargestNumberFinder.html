@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest Number Finder</title>
+</head>
+<body>
+
+    <h2>Task 7: Largest Number Finder</h2>
+
+    <script>
+
+        function findLargest(a, b, c) {
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                return "Invalid Numbers";
+            }
+
+            if (a >= b && a >= c) {
+                return a;
+            }
+            else if (b >= a && b >= c) {
+                return b;
+            }
+            else {
+                return c;
+            }
+        }
+
+        console.log("Largest Number: " + findLargest(25, 50, 35));
+
+    </script>
+
+</body>
+</html>

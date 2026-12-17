@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vowel and Consonant Counter</title>
+</head>
+<body>
+
+    <h2>Task 16: Vowel and Consonant Counter</h2>
+
+    <script>
+
+        const countLetters = (str) => {
+
+            let vowels = 0;
+            let consonants = 0;
+
+            if (typeof str !== "string") {
+                return "Invalid Input";
+            }
+
+            for (let i = 0; i < str.length; i++) {
+
+                let ch = str[i].toLowerCase();
+
+                if (ch >= 'a' && ch <= 'z') {
+
+                    if ("aeiou".includes(ch)) {
+                        vowels++;
+                    }
+                    else {
+                        consonants++;
+                    }
+                }
+            }
+
+            return {
+                Vowels: vowels,
+                Consonants: consonants
+            };
+        };
+
+        let str = "JavaScript";
+
+        console.log(countLetters(str));
+
+    </script>
+
+</body>
+</html>

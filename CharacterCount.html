@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Character Counter</title>
+</head>
+<body>
+
+    <h2>Task 9: Character Counter</h2>
+
+    <script>
+
+        function countCharacter(str, ch) {
+
+            let count = 0;
+
+            for (let i = 0; i < str.length; i++) {
+
+                if (str[i] === ch) {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        let str = "javascript";
+        let ch = "a";
+
+        console.log("Character Count: " + countCharacter(str, ch));
+
+    </script>
+
+</body>
+</html>

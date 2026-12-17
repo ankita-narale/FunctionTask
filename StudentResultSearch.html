@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Search</title>
+</head>
+<body>
+
+    <h2>Task 35: Student Result Search</h2>
+
+    <script>
+
+        let students = [
+            { id: 1, name: "Amit", marks: 85 },
+            { id: 2, name: "Sneha", marks: 95 },
+            { id: 3, name: "Rahul", marks: 92 },
+            { id: 4, name: "Priya", marks: 88 },
+            { id: 5, name: "Karan", marks: 98 }
+        ];
+
+        let result = students.find(function(student) {
+
+            return student.marks > 90;
+
+        });
+
+        if (result) {
+
+            console.log("First Student Scoring More Than 90:");
+
+            console.log("Student ID: " + result.id);
+            console.log("Student Name: " + result.name);
+            console.log("Student Marks: " + result.marks);
+
+        }
+        else {
+
+            console.log("No Student Found");
+
+        }
+
+    </script>
+
+</body>
+</html>

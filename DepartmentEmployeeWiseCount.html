@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Wise Employee Count</title>
+</head>
+<body>
+
+    <h2>Task 40: Department-Wise Employee Count</h2>
+
+    <script>
+
+        let employees = [
+            { id: 101, name: "Amit", salary: 25000, department: "IT" },
+            { id: 102, name: "Sneha", salary: 35000, department: "HR" },
+            { id: 103, name: "Rahul", salary: 45000, department: "IT" },
+            { id: 104, name: "Priya", salary: 30000, department: "Sales" },
+            { id: 105, name: "Karan", salary: 50000, department: "IT" }
+        ];
+
+        let departmentCount = employees.reduce(function(result, emp) {
+
+            result[emp.department] = (result[emp.department] || 0) + 1;
+
+            return result;
+
+        }, {});
+
+        console.log("Department-Wise Employee Count:");
+
+        console.log(departmentCount);
+
+    </script>
+
+</body>
+</html>

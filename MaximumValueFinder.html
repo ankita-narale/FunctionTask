@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maximum Value Finder</title>
+</head>
+<body>
+
+    <h2>Task 39: Maximum Value Finder</h2>
+
+    <script>
+
+        let numbers = [12, 25, 30, 45, 50, 65, 70];
+
+        function findMaximum(arr) {
+
+            if (!Array.isArray(arr) || arr.length === 0) {
+                return "Empty or Invalid Array";
+            }
+
+            if (!arr.every(num => typeof num === "number" && Number.isFinite(num))) {
+                return "Invalid Array Elements";
+            }
+
+            let maximum = arr.reduce(function(max, num) {
+
+                if (num > max) {
+                    return num;
+                }
+
+                return max;
+
+            });
+
+            return maximum;
+        }
+
+        console.log("Maximum Number: " + findMaximum(numbers));
+
+    </script>
+
+</body>
+</html>

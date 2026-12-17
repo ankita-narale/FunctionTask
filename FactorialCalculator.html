@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial Calculator</title>
+</head>
+<body>
+
+    <h2>Task 12: Factorial Calculator</h2>
+
+    <script>
+
+        const factorial = (num) => {
+
+            if (!Number.isInteger(num) || num < 0) {
+                return "Invalid Number";
+            }
+
+            let fact = 1;
+
+            for (let i = 1; i <= num; i++) {
+                fact = fact * i;
+            }
+
+            return fact;
+        };
+
+        let num = 5;
+
+        console.log("Factorial: " + factorial(num));
+
+    </script>
+
+</body>
+</html>

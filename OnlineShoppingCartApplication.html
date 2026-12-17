@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping Cart Application</title>
+</head>
+<body>
+
+    <h2>Task 46: Online Shopping Cart Application</h2>
+
+    <script>
+
+        let products = [
+            { id: 101, productName: "Laptop", price: 50000, quantity: 1, category: "Electronics" },
+            { id: 102, productName: "Mobile", price: 20000, quantity: 2, category: "Electronics" },
+            { id: 103, productName: "Keyboard", price: 1000, quantity: 3, category: "Accessories" },
+            { id: 104, productName: "Mouse", price: 500, quantity: 0, category: "Accessories" },
+            { id: 105, productName: "Chair", price: 5000, quantity: 1, category: "Furniture" }
+        ];
+
+        // 1. Display Products using forEach()
+
+        console.log("----- Product Details -----");
+
+        products.forEach(function(product) {
+
+            console.log(product.id, product.productName,
+                product.price, product.quantity, product.category);
+
+        });
+
+
+        // 2. Calculate Each Product Total using map()
+
+        let productTotals = products.map(function(product) {
+
+            return {
+                productName: product.productName,
+                total: product.price * product.quantity
+            };
+
+        });
+
+        console.log("----- Product Total -----");
+        console.log(productTotals);
+
+
+        // 3. Filter Products by Category
+
+        let category = "Electronics";
+
+        let filteredProducts = products.filter(function(product) {
+
+            return product.category === category;
+
+        });
+
+        console.log("----- Category Products -----");
+        console.log(filteredProducts);
+
+
+        // 4. Find Product by ID
+
+        let searchId = 103;
+
+        let searchProduct = products.find(function(product) {
+
+            return product.id === searchId;
+
+        });
+
+        console.log("----- Search Product -----");
+        console.log(searchProduct || "Product Not Found");
+
+
+        // 5. Calculate Final Cart Amount using reduce()
+
+        let finalAmount = products.reduce(function(total, product) {
+
+            return total + (product.price * product.quantity);
+
+        }, 0);
+
+        console.log("Final Cart Amount: ₹" + finalAmount);
+
+
+        // 6. Check Out of Stock Products using some()
+
+        let outOfStock = products.some(function(product) {
+
+            return product.quantity === 0;
+
+        });
+
+        console.log("Any Product Out of Stock? " + outOfStock);
+
+    </script>
+
+</body>
+</html>

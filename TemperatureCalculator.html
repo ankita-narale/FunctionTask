@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+</head>
+<body>
+
+    <h2>Task 5: Temperature Converter</h2>
+
+    <script>
+
+        function convertTemperature(celsius) {
+
+            if (isNaN(celsius)) {
+                return "Invalid Temperature";
+            }
+
+            let fahrenheit = (celsius * 9 / 5) + 32;
+
+            return fahrenheit;
+        }
+
+        let celsius = 30;
+
+        console.log("Fahrenheit: " + convertTemperature(celsius));
+
+    </script>
+
+</body>
+</html>
