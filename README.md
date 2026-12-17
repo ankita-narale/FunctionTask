@@ -1,2 +1,2 @@
 # FunctionTask
-Function Task Programs Homework
+Javascript Function Task Programs Homework
